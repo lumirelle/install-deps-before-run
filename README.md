@@ -2,19 +2,13 @@
 
 [![License][license-src]][license-href]
 
-A demo of scripts to port PNPM's verify deps before run to NPM & Yarn with zero-dependency.
+A script to port PNPM's verify deps before run to NPM & Yarn with zero-dependency.
 
 > [!Note]
 >
-> Now I have switch to [aube](https://aube.jdx.dev) &ndash; Yet another fast & disk-saving & security Node.js package manager.
+> Now I have switch to [Nub.js](https://nubjs.com), which is powered by [Aube](https://aube.jdx.dev) engine &ndash; Yet another fast & disk-saving & security Node.js package manager.
 >
 > From it's slogan: "Never forget to install", you can imagine, it will automatically install dependencies for us, before each time we running commands via it.
-
-> [!Note]
->
-> TS version need `tsx` to run.
->
-> If you prefer zero-dependency, please use the JS version.
 
 ## Background
 
@@ -29,8 +23,7 @@ PNPM has a nice feature called "verify deps before run", which checks whether
 the dependencies are valid before running any scripts. If not, it will
 prompt/install the dependencies automatically.
 
-In order to achieve similar behavior with NPM & Yarn, I created this demo
-project.
+In order to achieve similar behavior with NPM & Yarn, I created this project.
 
 > [!Note]
 >
