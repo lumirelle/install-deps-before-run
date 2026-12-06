@@ -1,0 +1,197 @@
+[tools]
+aube = "latest"
+bun = "latest"
+node = "latest"
+nub = "latest"
+pnpm = "latest"
+# Yarn Classic is the default; the Berry tasks override this per task.
+yarn = "1"
+
+[tasks."test:npm"]
+description = "Test npm with the ESM script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "npm install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "npm run install-deps",
+  "npm run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:npm:cjs"]
+description = "Test npm with the CommonJS script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "npm install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "npm run install-deps:cjs",
+  "npm run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:pnpm"]
+description = "Test pnpm with the ESM script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "pnpm install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "pnpm run install-deps",
+  "pnpm run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:pnpm:cjs"]
+description = "Test pnpm with the CommonJS script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "pnpm install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "pnpm run install-deps:cjs",
+  "pnpm run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:yarn"]
+description = "Test Yarn Classic with the ESM script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "yarn install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "yarn run install-deps",
+  "yarn run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:yarn:cjs"]
+description = "Test Yarn Classic with the CommonJS script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "yarn install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "yarn run install-deps:cjs",
+  "yarn run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:yarn-berry"]
+description = "Test Yarn Berry with the ESM script."
+tools = { yarn = "4" }
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs berry",
+  "yarn install --mode=skip-build",
+  "node ../scripts/fixture-state.mjs dirty",
+  "yarn run install-deps",
+  "yarn run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:yarn-berry:cjs"]
+description = "Test Yarn Berry with the CommonJS script."
+tools = { yarn = "4" }
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs berry",
+  "yarn install --mode=skip-build",
+  "node ../scripts/fixture-state.mjs dirty",
+  "yarn run install-deps:cjs",
+  "yarn run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:aube"]
+description = "Test aube with the ESM script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "aube install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "aube run install-deps",
+  "aube run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:aube:cjs"]
+description = "Test aube with the CommonJS script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "aube install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "aube run install-deps:cjs",
+  "aube run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:nub"]
+description = "Test nub with the ESM script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "nub install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "nub run install-deps",
+  "nub run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:nub:cjs"]
+description = "Test nub with the CommonJS script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "nub install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "nub run install-deps:cjs",
+  "nub run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:bun"]
+description = "Test Bun with the ESM script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "bun install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "bun run install-deps",
+  "bun run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks."test:bun:cjs"]
+description = "Test Bun with the CommonJS script."
+dir = "fixtures"
+run = [
+  "node ../scripts/fixture-state.mjs base",
+  "bun install --ignore-scripts",
+  "node ../scripts/fixture-state.mjs dirty",
+  "bun run install-deps:cjs",
+  "bun run test",
+  "node ../scripts/fixture-state.mjs base",
+]
+
+[tasks.test]
+description = "Run the fixture through every package manager."
+run = [
+  { task = "test:npm" },
+  { task = "test:npm:cjs" },
+  { task = "test:pnpm" },
+  { task = "test:pnpm:cjs" },
+  { task = "test:yarn" },
+  { task = "test:yarn:cjs" },
+  { task = "test:yarn-berry" },
+  { task = "test:yarn-berry:cjs" },
+  { task = "test:aube" },
+  { task = "test:aube:cjs" },
+  { task = "test:nub" },
+  { task = "test:nub:cjs" },
+  { task = "test:bun" },
+  { task = "test:bun:cjs" },
+]
