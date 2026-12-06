@@ -4,17 +4,11 @@
 
 A zero-dependency script that installs dependencies before running a script, for NPM, Yarn Classic, Yarn Berry, PNPM, Aube, Nub, and Bun.
 
-It detects the active package manager from the npm lifecycle environment and runs that manager's install command with dependency scripts disabled. For pnpm and aube, it skips its own install only when `verifyDepsBeforeRun` is explicitly `install`.
+It detects the active package manager from the npm lifecycle environment and runs that manager's install command with dependency scripts disabled. For pnpm and aube, it skips its own install when the effective `verifyDepsBeforeRun` is `install` (explicit or the default).
 
 > [!Caution]
 >
 > Due to the increasing number of NPM supply chain attacks, please exercise caution when using this script in production environments!
-
-> [!Note]
->
-> Now I have switched to [Nub.js](https://nubjs.com), which is powered by [Aube](https://aube.jdx.dev) engine &ndash; Yet another fast, disk-saving, and secure Node.js package manager.
->
-> Nub's built-in freshness check only warns when dependencies are stale; this script runs the install for it as well.
 
 ## Background
 
@@ -30,9 +24,9 @@ missing dependencies before running a script.
 
 This project takes a simpler approach: before running a script, it runs the active
 package manager's `install` command. The install is idempotent and fast once the
-dependency tree is warm. For pnpm and aube, the script skips that step only when
-their `verifyDepsBeforeRun` setting is explicitly `install`; any other value is
-handled by the script.
+dependency tree is warm. For pnpm and aube, the script skips that step when the
+effective `verifyDepsBeforeRun` is `install` (explicit or the default); any other
+value is handled by the script.
 
 ## Supported Package Managers
 
@@ -41,8 +35,8 @@ handled by the script.
 | npm | `npm install --ignore-scripts --no-audit --no-fund` | Only skips the post-install audit report and funding message; lockfile integrity checks and `--ignore-scripts` still apply. Run `npm audit` / `npm audit signatures` in CI. |
 | Yarn Classic | `yarn install --ignore-scripts` | — |
 | Yarn Berry (4+) | `yarn install --mode=skip-build` | `--mode=skip-build` replaces the removed `--ignore-scripts`. |
-| pnpm | `pnpm install --ignore-scripts` | Uses native install only when `verifyDepsBeforeRun` is explicitly `install`. |
-| aube | `aube install --ignore-scripts` | Uses native install only when `verifyDepsBeforeRun` is explicitly `install`. |
+| pnpm | `pnpm install --ignore-scripts` | Uses native install when `verifyDepsBeforeRun` is `install` (explicit or default). |
+| aube | `aube install --ignore-scripts` | Uses native install when `verifyDepsBeforeRun` is `install` (explicit or default). |
 | nub | `nub install --ignore-scripts` | Native check only warns; the script installs. |
 | Bun | `bun install --ignore-scripts` | — |
 

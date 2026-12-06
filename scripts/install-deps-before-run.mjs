@@ -47,7 +47,7 @@ function detectPackageManager() {
 }
 
 /**
- * Returns true only when the package manager's setting is explicitly `install`.
+ * Returns true when the effective setting is install, including the default.
  * @param {string} packageManager
  * @returns {boolean}
  */
@@ -66,7 +66,8 @@ function usesNativeInstall(packageManager) {
   if (result.status !== 0)
     return false
   const value = (result.stdout || '').trim().replace(/^"|"$/g, '')
-  return value === 'install'
+  // pnpm and aube default to install when the setting is unset.
+  return !value || value === 'undefined' || value === 'install' || value === 'true'
 }
 
 /**
