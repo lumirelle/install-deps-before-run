@@ -11,7 +11,7 @@ async function main() {
   const packageManager = detectPackageManager()
   if (!packageManager)
     process.exit(0)
-  if ((packageManager === 'pnpm' || packageManager === 'aube') && hasNativeVerify(packageManager))
+  if ((packageManager === 'pnpm' || packageManager === 'aube') && usesNativeInstall(packageManager))
     process.exit(0)
   console.info('👾 Installing dependencies...')
   const args = ['install']
@@ -47,11 +47,11 @@ function detectPackageManager() {
 }
 
 /**
- * Returns true when the package manager installs stale dependencies itself.
+ * Returns true only when the package manager's setting is explicitly `install`.
  * @param {string} packageManager
  * @returns {boolean}
  */
-function hasNativeVerify(packageManager) {
+function usesNativeInstall(packageManager) {
   const env = { ...process.env }
   // pnpm disables its own check for child processes.
   for (const key of Object.keys(env)) {
@@ -66,9 +66,7 @@ function hasNativeVerify(packageManager) {
   if (result.status !== 0)
     return false
   const value = (result.stdout || '').trim().replace(/^"|"$/g, '')
-  if (!value || value === 'undefined')
-    return true
-  return value === 'install' || value === 'prompt' || value === 'true'
+  return value === 'install'
 }
 
 /**
