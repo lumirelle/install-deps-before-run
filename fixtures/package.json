@@ -9,7 +9,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "is-number": "7.0.0",
-    "isarray": "2.0.5"
+    "is-number": "7.0.0"
   }
 }
