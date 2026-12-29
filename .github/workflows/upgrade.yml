@@ -1,0 +1,24 @@
+name: Upgrade
+
+on:
+  workflow_dispatch:
+    inputs:
+      groups:
+        description: Comma-separated mise upgrade groups. Leave empty to run all groups.
+        type: string
+        required: false
+  schedule:
+    - cron: '17 6 * * 1'
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  upgrade:
+    if: github.repository == 'lumirelle/install-deps-before-run'
+    uses: lumirelle/workflows/.github/workflows/upgrade.yml@ed0e004350fc9c2cacae3092912e3607f86a3e0c # v13.0.1
+    with:
+      groups: ${{ inputs.groups || '' }}
