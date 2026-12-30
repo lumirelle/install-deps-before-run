@@ -30,15 +30,15 @@ value is handled by the script.
 
 ## Supported Package Managers
 
-| Package manager | Install command | Note |
-| --- | --- | --- |
-| npm | `npm install --ignore-scripts --no-audit --no-fund` | Only skips the post-install audit report and funding message; lockfile integrity checks and `--ignore-scripts` still apply. Run `npm audit` / `npm audit signatures` in CI. |
-| Yarn Classic | `yarn install --ignore-scripts` | — |
-| Yarn Berry (4+) | `yarn install --mode=skip-build` | `--mode=skip-build` replaces the removed `--ignore-scripts`. |
-| pnpm | `pnpm install --ignore-scripts` | Uses native install when `verifyDepsBeforeRun` is `install` (explicit or default). |
-| aube | `aube install --ignore-scripts` | Uses native install when `verifyDepsBeforeRun` is `install` (explicit or default). |
-| nub | `nub install --ignore-scripts` | Native check only warns; the script installs. |
-| Bun | `bun install --ignore-scripts` | — |
+| Package manager | Install command                                     | Note                                                                                                                                                                        |
+| --------------- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| npm             | `npm install --ignore-scripts --no-audit --no-fund` | Only skips the post-install audit report and funding message; lockfile integrity checks and `--ignore-scripts` still apply. Run `npm audit` / `npm audit signatures` in CI. |
+| Yarn Classic    | `yarn install --ignore-scripts`                     | —                                                                                                                                                                           |
+| Yarn Berry (4+) | `yarn install --mode=skip-build`                    | `--mode=skip-build` replaces the removed `--ignore-scripts`.                                                                                                                |
+| pnpm            | `pnpm install --ignore-scripts`                     | Uses native install when `verifyDepsBeforeRun` is `install` (explicit or default).                                                                                          |
+| aube            | `aube install --ignore-scripts`                     | Uses native install when `verifyDepsBeforeRun` is `install` (explicit or default).                                                                                          |
+| nub             | `nub install --ignore-scripts`                      | Native check only warns; the script installs.                                                                                                                               |
+| Bun             | `bun install --ignore-scripts`                      | —                                                                                                                                                                           |
 
 ## Usage
 

@@ -1,8 +1,8 @@
 {
   "name": "install-deps-before-run-fixture",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
-  "version": "0.0.0",
   "scripts": {
     "install-deps": "node ../scripts/install-deps-before-run.mjs",
     "install-deps:cjs": "node ../scripts/install-deps-before-run.cjs",
