@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: lumirelle/workflows/.github/workflows/ci.yml@ed0e004350fc9c2cacae3092912e3607f86a3e0c # v13.0.1
+    with:
+      cache-preset: aube
+      test: ''
