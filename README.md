@@ -12,21 +12,15 @@ It detects the active package manager from the npm lifecycle environment and run
 
 ## Background
 
-As we all know, using the same package manager across a team is important to ensure
-everyone has the same development environment.
+As we all know, using the same package manager across a team is important to ensure everyone has the same development environment.
 
-However, sometimes we have to tolerate other members who have different opinions
-on package managers. In such cases, the only thing we can do is work hard
-to keep the development environment consistent.
+However, sometimes we have to tolerate other members who have different opinions on package managers. In such cases, the only thing we can do is work hard to keep the development environment consistent.
 
-PNPM has a nice feature called "install deps before run" (`verify-deps-before-run=install`), which installs
-missing dependencies before running a script.
+PNPM has a nice feature called "install deps before run" (`verify-deps-before-run=install`), which installs missing dependencies before running a script.
 
-This project takes a simpler approach: before running a script, it runs the active
-package manager's `install` command. The install is idempotent and fast once the
-dependency tree is warm. For pnpm and aube, the script skips that step when the
-effective `verifyDepsBeforeRun` is `install` (explicit or the default); any other
-value is handled by the script.
+This project takes a simpler approach: before running a script, it runs the active package manager's `install` command.
+The install is idempotent and fast once the dependency tree is warm.
+For pnpm and aube, the script skips that step when the effective `verifyDepsBeforeRun` is `install` (explicit or the default); any other value is handled by the script.
 
 ## Supported Package Managers
 
@@ -66,18 +60,12 @@ The CommonJS variant is also available:
 
 > [!Note]
 >
-> The script detects the package manager from `npm_config_user_agent` and
-> `npm_execpath`, so it must run through a package manager script
-> (`npm run`, `yarn run`, `pnpm run`, `aube run`, `nub run`, `bun run`).
+> The script detects the package manager from `npm_config_user_agent` and `npm_execpath`, so it must run through a package manager script (`npm run`, `yarn run`, `pnpm run`, `aube run`, `nub run`, `bun run`).
 
 ## Testing
 
-`mise run test` runs the fixture through every supported manager with both the
-ESM and CommonJS variants. Yarn Berry is activated only for the
-`test:yarn-berry*` tasks through a task-level `tools = { yarn = "4" }` override,
-while the default `yarn` stays on Classic. The config only asks for major 4;
-`mise.lock` records the exact resolved version. On a fresh checkout, run
-`mise install yarn@4` or `mise install --include-task-tools`.
+`mise run test` runs the fixture through every supported manager with both the ESM and CommonJS variants. Yarn Berry is activated only for the `test:yarn-berry*` tasks through a task-level `tools = { yarn = "4" }` override, while the default `yarn` stays on Classic. The config only asks for major 4;
+`mise.lock` records the exact resolved version. On a fresh checkout, run `mise install yarn@4` or `mise install --include-task-tools`.
 
 ## Sponsors
 
