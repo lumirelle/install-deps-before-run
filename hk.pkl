@@ -1,0 +1,16 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+steps {
+  ["oxlint"] = Builtins.ox_lint
+  ["oxfmt"] = Builtins.oxfmt
+  ["hk"] = Builtins.hk_validate
+  ["pkl-format"] = (Builtins.pkl_format) {
+    shell = null
+    fix = new CommandSpec {
+      command = new Command { argv = List("pkl", "format", "--write", "{{ files }}") }
+      effect = "write"
+    }
+  }
+}

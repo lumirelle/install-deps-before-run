@@ -6,6 +6,34 @@ nub = "latest"
 pnpm = "latest"
 # Yarn Classic is the default; the Berry tasks override this per task.
 yarn = "1"
+hk = "latest"
+pkl = "latest"
+
+[deps.aube]
+auto = true
+
+[env]
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.check]
+description = "Run all checks."
+usage = '''
+flag "-s --staged" help="Check staged files only"
+arg "[rest]" var=#true help="Additional arguments for hk"
+'''
+run = '''
+hk check {{ "--staged" if usage.staged else "--all" }} {{ usage.rest | join(sep=' ') if usage.rest else '' }}
+'''
+
+[tasks.fix]
+description = "Fix formatting and lint issues."
+usage = '''
+flag "-s --staged" help="Fix staged files only"
+arg "[rest]" var=#true help="Additional arguments for hk"
+'''
+run = '''
+hk fix {{ "--staged" if usage.staged else "--all" }} {{ usage.rest | join(sep=' ') if usage.rest else '' }}
+'''
 
 [tasks."test:npm"]
 description = "Test npm with the ESM script."
