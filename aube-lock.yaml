@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@lumirelle/code-style':
-        specifier: ^0.2.0-beta.10
-        version: 0.2.0-beta.10(oxfmt@0.84.0)(oxlint@1.100.0)
+        specifier: ^0.2.0-beta.13
+        version: 0.2.0-beta.13(oxfmt@0.84.0)(oxlint@1.100.0)
       oxfmt:
         specifier: ^0.84.0
         version: 0.84.0
@@ -37,14 +37,18 @@ packages:
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
 
-  '@lumirelle/code-style@0.2.0-beta.10':
-    resolution: {integrity: sha512-Jsy5IODx8nYqUK0/YtQKsG274c9j4/MtsFjOfRZAMXxYKKBqd7bDbs4PnO3H4zayy/K4d39RkqL68pNCjJOeWg==}
+  '@lumirelle/code-style@0.2.0-beta.13':
+    resolution: {integrity: sha512-LiLYK6Cv84m2wr2UUEKPMlveEpRFJkDmtxcO7mRtqfjbRGof73J+7yMCtdVwaWzWwXGp2atWNUBLNcfj1m4zCA==}
     engines: {bun: '>1', node: ^22 || ^24 || >=26}
     peerDependencies:
       oxfmt: '>=0.64.0'
       oxlint: '>=1.98.0'
       typescript: '>=7.1.0'
     peerDependenciesMeta:
+      oxfmt:
+        optional: true
+      oxlint:
+        optional: true
       typescript:
         optional: true
 
@@ -491,13 +495,14 @@ snapshots:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
 
-  '@lumirelle/code-style@0.2.0-beta.10(oxfmt@0.84.0)(oxlint@1.100.0)':
+  '@lumirelle/code-style@0.2.0-beta.13(oxfmt@0.84.0)(oxlint@1.100.0)':
     dependencies:
       '@oxlint-flat-config/composer': 0.3.1(oxlint-flat-config@0.4.0(oxlint@1.100.0))(oxlint@1.100.0)
       '@vue/content-mapper': 4.0.0-alpha.20
+      oxlint-flat-config: 0.4.0(oxlint@1.100.0)
+    optionalDependencies:
       oxfmt: 0.84.0
       oxlint: 1.100.0
-      oxlint-flat-config: 0.4.0(oxlint@1.100.0)
     transitivePeerDependencies:
       - vite-plus
 

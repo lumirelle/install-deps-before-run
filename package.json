@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
-    "@lumirelle/code-style": "^0.2.0-beta.10",
+    "@lumirelle/code-style": "^0.2.0-beta.13",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0"
   }
